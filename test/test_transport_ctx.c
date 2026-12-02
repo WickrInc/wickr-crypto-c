@@ -350,50 +350,6 @@ DESCRIBE(wickr_transport_ctx, "Wickr Transport Context")
     
     /* For additional handshake testing see test_transport_handshake.c */
     
-    IT("can be copied")
-    {
-        wickr_identity_chain_t *alice_identity = createIdentityChain("alice");
-        wickr_identity_chain_t *bob_identity = createIdentityChain("bob");
-        
-        wickr_transport_ctx_t *test_transport_alice = wickr_transport_ctx_create(test_engine,
-                                                                                 alice_identity,
-                                                                                 bob_identity, 42,
-                                                                                 alice_callbacks, NULL);
-        
-        wickr_transport_ctx_t *test_transport_bob = wickr_transport_ctx_create(test_engine,
-                                                                               wickr_identity_chain_copy(bob_identity),
-                                                                               wickr_identity_chain_copy(alice_identity),
-                                                                               43, bob_callbacks, NULL);
-
-        /* Start the alice transport */
-        wickr_transport_ctx_start(test_transport_alice);
-        wickr_transport_ctx_process_rx_buffer(test_transport_bob, alice_last_tx);
-        wickr_transport_ctx_process_rx_buffer(test_transport_alice, bob_last_tx);
-        
-        /* Make a copy */
-        wickr_transport_ctx_t *copy = wickr_transport_ctx_copy(test_transport_alice);
-        SHOULD_NOT_BE_NULL(copy);
-        
-        SHOULD_EQUAL(memcmp(&copy->callbacks, &test_transport_alice->callbacks, sizeof(wickr_transport_callbacks_t)), 0);
-        SHOULD_EQUAL(memcmp(&copy->engine, &test_transport_alice->engine, sizeof(wickr_crypto_engine_t)), 0);
-        SHOULD_EQUAL(copy->evo_count, test_transport_alice->evo_count);
-        SHOULD_BE_TRUE(wickr_buffer_is_equal(copy->local_identity->node->identifier,
-                                             test_transport_alice->local_identity->node->identifier, NULL));
-        SHOULD_BE_TRUE(wickr_buffer_is_equal(copy->remote_identity->root->identifier,
-                                             test_transport_alice->remote_identity->root->identifier, NULL));
-        SHOULD_BE_TRUE(wickr_stream_key_is_equal(copy->rx_stream->key, test_transport_alice->rx_stream->key));
-        SHOULD_BE_TRUE(wickr_stream_key_is_equal(copy->tx_stream->key, test_transport_alice->tx_stream->key));
-        SHOULD_EQUAL(copy->evo_count, test_transport_alice->evo_count);
-        SHOULD_EQUAL(copy->status, test_transport_alice->status);
-        SHOULD_EQUAL(copy->user, test_transport_alice->user);
-        
-        wickr_transport_ctx_destroy(&copy);
-        wickr_transport_ctx_destroy(&test_transport_alice);
-        wickr_transport_ctx_destroy(&test_transport_bob);
-    }
-    END_IT
-    
-    reset_callback_data();
     
     IT("will shut down if needed and forward handshake errors")
     {

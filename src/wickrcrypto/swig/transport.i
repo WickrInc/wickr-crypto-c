@@ -16,7 +16,6 @@
 %immutable;
 
 %ignore wickr_transport_ctx_create;
-%ignore wickr_transport_ctx_copy;
 %ignore wickr_transport_ctx_destroy;
 %ignore wickr_transport_ctx_start;
 %ignore wickr_transport_ctx_process_tx_buffer;

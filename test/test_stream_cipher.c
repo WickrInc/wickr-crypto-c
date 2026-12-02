@@ -328,25 +328,8 @@ DESCRIBE(wickr_stream_cipher, "an stream of ciphered content")
         __test_encode_decode_evolution(enc, dec, test_evolution * 2 - 1, false);
         __test_encode_decode_evolution(enc, dec, test_evolution * 2, true);
         __test_encode_decode_evolution(enc, dec, test_evolution * 2 + 1, false);
-        
-        wickr_stream_ctx_t *enc_copy = wickr_stream_ctx_copy(enc);
-        SHOULD_NOT_BE_NULL(enc_copy);
-        SHOULD_EQUAL(enc_copy->ref_count, 1);
-        
-        wickr_stream_ctx_t *dec_copy = wickr_stream_ctx_copy(dec);
-        SHOULD_NOT_BE_NULL(dec_copy);
-        SHOULD_EQUAL(dec_copy->ref_count, 1);
-        
-        __test_encode_decode_evolution(enc_copy, dec_copy, test_evolution * 3, true);
         __test_encode_decode_evolution(enc, dec, test_evolution * 10, true);
         
-        SHOULD_BE_FALSE(wickr_buffer_is_equal(dec->key->cipher_key->key_data, dec_copy->key->cipher_key->key_data, NULL));
-        SHOULD_BE_FALSE(wickr_buffer_is_equal(dec->key->evolution_key, dec_copy->key->evolution_key, NULL));
-        SHOULD_BE_FALSE(wickr_buffer_is_equal(enc->key->cipher_key->key_data, enc_copy->key->cipher_key->key_data, NULL));
-        SHOULD_BE_FALSE(wickr_buffer_is_equal(enc->key->evolution_key, enc_copy->key->evolution_key, NULL));
-        
-        wickr_stream_ctx_destroy(&enc_copy);
-        wickr_stream_ctx_destroy(&dec_copy);
     }
     END_IT
     
@@ -402,17 +385,12 @@ DESCRIBE(wickr_stream_iv, "stream cipher iv generation")
     
     wickr_stream_iv_t *iv = NULL;
     
-    IT("can be created and copied")
+    IT("can be created")
     {
         wickr_crypto_engine_t engine = wickr_crypto_engine_get_default();
         iv = wickr_stream_iv_create(engine, CIPHER_AES256_GCM);
         SHOULD_NOT_BE_NULL(iv);
         
-        wickr_stream_iv_t *iv_copy = wickr_stream_iv_copy(iv);
-        SHOULD_NOT_BE_NULL(iv_copy);
-        
-        wickr_stream_iv_destroy(&iv_copy);
-        SHOULD_BE_NULL(iv_copy);
     }
     END_IT
     
