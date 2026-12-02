@@ -118,16 +118,6 @@ wickr_transport_ctx_t *wickr_transport_ctx_create(const wickr_crypto_engine_t en
 /**
  @ingroup wickr_transport_ctx
  
- Copy a transport context
- 
- @param ctx the transport context to copy
- @return a newly allocated transport context holding a deep copy of properties from 'ctx'
- */
-wickr_transport_ctx_t *wickr_transport_ctx_copy(const wickr_transport_ctx_t *ctx);
-
-/**
- @ingroup wickr_transport_ctx
- 
  Destroy a transport context
  
  @param ctx a pointer to the transport context to destroy. All properties of '*ctx' will also be destroyed

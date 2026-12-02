@@ -36,43 +36,6 @@ wickr_stream_ctx_t *wickr_stream_ctx_create(const wickr_crypto_engine_t engine, 
     return stream_cipher;
 }
 
-wickr_stream_ctx_t *wickr_stream_ctx_copy(const wickr_stream_ctx_t *ctx)
-{
-    if (!ctx) {
-        return NULL;
-    }
-    
-    wickr_stream_key_t *key_copy = wickr_stream_key_copy(ctx->key);
-    
-    if (!key_copy) {
-        return NULL;
-    }
-    
-    wickr_stream_iv_t *iv_copy = wickr_stream_iv_copy(ctx->iv_factory);
-    
-    if (!iv_copy && ctx->direction == STREAM_DIRECTION_ENCODE) {
-        wickr_stream_key_destroy(&key_copy);
-        return NULL;
-    }
-    
-    wickr_stream_ctx_t *stream_cipher = wickr_alloc_zero(sizeof(wickr_stream_ctx_t));
-    
-    if (!stream_cipher) {
-        wickr_stream_key_destroy(&key_copy);
-        wickr_stream_iv_destroy(&iv_copy);
-        return NULL;
-    }
-    
-    stream_cipher->engine = ctx->engine;
-    stream_cipher->key = key_copy;
-    stream_cipher->last_seq = ctx->last_seq;
-    stream_cipher->direction = ctx->direction;
-    stream_cipher->iv_factory = iv_copy;
-    stream_cipher->ref_count = 1;
-    
-    return stream_cipher;
-}
-
 bool __wickr_stream_ctx_ref_down(wickr_stream_ctx_t *ctx)
 {
     if (ctx->ref_count != 0) {

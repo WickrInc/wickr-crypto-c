@@ -72,17 +72,6 @@ typedef struct wickr_stream_iv wickr_stream_iv_t;
 wickr_stream_iv_t *wickr_stream_iv_create(const wickr_crypto_engine_t engine, wickr_cipher_t cipher);
 
 /**
- 
- @ingroup wickr_stream_iv
- 
- Copy a stream iv generator
- 
- @param iv the stream iv generator to copy
- @return a newly allocated stream iv generator set holding a deep copy of the properties of 'source'
- */
-wickr_stream_iv_t *wickr_stream_iv_copy(const wickr_stream_iv_t *iv);
-
-/**
  @ingroup wickr_stream_iv
  
  Destroy a stream iv generator

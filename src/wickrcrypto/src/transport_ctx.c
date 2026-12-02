@@ -62,65 +62,6 @@ wickr_transport_ctx_t *wickr_transport_ctx_create(const wickr_crypto_engine_t en
     return ctx;
 }
 
-wickr_transport_ctx_t *wickr_transport_ctx_copy(const wickr_transport_ctx_t *ctx)
-{
-    if (!ctx) {
-        return NULL;
-    }
-    
-    wickr_identity_chain_t *local_copy = wickr_identity_chain_copy(ctx->local_identity);
-    
-    if (!local_copy) {
-        return NULL;
-    }
-    
-    wickr_identity_chain_t *remote_copy = wickr_identity_chain_copy(ctx->remote_identity);
-    
-    if (!remote_copy) {
-        wickr_identity_chain_destroy(&local_copy);
-        return NULL;
-    }
-    
-    wickr_stream_ctx_t *tx_copy = wickr_stream_ctx_copy(ctx->tx_stream);
-    
-    if (!tx_copy && ctx->tx_stream) {
-        wickr_identity_chain_destroy(&local_copy);
-        wickr_identity_chain_destroy(&remote_copy);
-        return NULL;
-    }
-    
-    wickr_stream_ctx_t *rx_copy = wickr_stream_ctx_copy(ctx->rx_stream);
-    
-    if (!rx_copy && ctx->rx_stream) {
-        wickr_identity_chain_destroy(&local_copy);
-        wickr_identity_chain_destroy(&remote_copy);
-        wickr_stream_ctx_destroy(&tx_copy);
-        return NULL;
-    }
-    
-    wickr_transport_ctx_t *copy = wickr_alloc_zero(sizeof(wickr_transport_ctx_t));
-    
-    if (!copy) {
-        wickr_identity_chain_destroy(&local_copy);
-        wickr_identity_chain_destroy(&remote_copy);
-        wickr_stream_ctx_destroy(&tx_copy);
-        wickr_stream_ctx_destroy(&rx_copy);
-        return NULL;
-    }
-    
-    copy->engine = ctx->engine;
-    copy->local_identity = local_copy;
-    copy->remote_identity = remote_copy;
-    copy->tx_stream = tx_copy;
-    copy->rx_stream = rx_copy;
-    copy->status = ctx->status;
-    copy->callbacks = ctx->callbacks;
-    copy->evo_count = ctx->evo_count;
-    copy->user = ctx->user;
-    
-    return copy;
-}
-
 void wickr_transport_ctx_destroy(wickr_transport_ctx_t **ctx)
 {
     if (!ctx || !*ctx) {

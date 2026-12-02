@@ -90,16 +90,6 @@ wickr_stream_ctx_t *wickr_stream_ctx_create(const wickr_crypto_engine_t engine, 
 /**
  @ingroup wickr_stream
  
- Copy a stream context
-
- @param ctx the stream context to copy
- @return a newly allocated stream context holding a deep copy of properties from 'ctx'
- */
-wickr_stream_ctx_t *wickr_stream_ctx_copy(const wickr_stream_ctx_t *ctx);
-
-/**
- @ingroup wickr_stream
- 
  Encode a packet
 
  @param ctx context to use for encoding
